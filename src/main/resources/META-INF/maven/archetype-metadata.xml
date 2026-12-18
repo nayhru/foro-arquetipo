@@ -77,5 +77,11 @@
                 <include>**/*.properties</include>
             </includes>
         </fileSet>
+        <fileSet filtered="false" encoding="UTF-8">
+            <directory>.github</directory>
+            <includes>
+                <include>**/*.yml</include>
+            </includes>
+        </fileSet>
     </fileSets>
 </archetype-descriptor>
