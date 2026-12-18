@@ -3,7 +3,7 @@
 Arquetipo Maven para crear microservicios del **Sistema de Foros en Línea** con la misma estructura y configuración
 base que `ms-foro`. Cada proyecto generado compila y arranca con un CRUD de ejemplo que sirve de modelo.
 
-Coordenadas: `com.foro:foro-arquetipo:1.0.0`
+Coordenadas: `com.foro:foro-arquetipo:1.1.0`
 
 ## Qué incluye el proyecto generado
 
@@ -16,6 +16,7 @@ Coordenadas: `com.foro:foro-arquetipo:1.0.0`
 | CORS | Orígenes permitidos en `app.cors.origenes` |
 | Configuración | `application.properties` con nombre y puerto parametrizados e import de `.env`; `.env.example` como guía |
 | Ejemplo | Entidad `Ejemplo` con modelo, repositorio, servicio, controlador, DTOs (record con `@Builder`), script SQL y prueba unitaria |
+| Pruebas y calidad | JaCoCo en `mvnw verify` (reporte `target/site/jacoco/jacoco.xml`) y workflow `.github/workflows/sonarqube.yml` que analiza en SonarQube Cloud con quality gate (desde la versión 1.1.0) |
 | Extras | `Dockerfile` multi-stage, `.dockerignore`, `.gitignore` (excluye `.env` y wallet), `.gitattributes` y Maven Wrapper |
 
 Estructura generada (con `-Dpackage=com.foro.moderacion`):
@@ -24,6 +25,7 @@ Estructura generada (con `-Dpackage=com.foro.moderacion`):
 ms-moderacion
 ├── .env.example  .gitignore  .gitattributes  .dockerignore  Dockerfile  README.md
 ├── mvnw  mvnw.cmd  .mvn/wrapper/maven-wrapper.properties  pom.xml
+├── .github/workflows/sonarqube.yml
 ├── database/script_ejemplo.sql
 └── src
     ├── main/java/com/foro/moderacion
@@ -59,7 +61,7 @@ Requiere JDK 21. Desde esta carpeta:
 ./mvnw install
 ```
 
-Esto deja el arquetipo en el repositorio local (`~/.m2/repository/com/foro/foro-arquetipo/1.0.0`) y lo registra en
+Esto deja el arquetipo en el repositorio local (`~/.m2/repository/com/foro/foro-arquetipo/1.1.0`) y lo registra en
 `archetype-catalog.xml`. Durante el `install` se genera un proyecto de prueba (`src/test/resources/projects/basico`)
 y se compila con sus pruebas, así que si el arquetipo se rompe, la instalación falla.
 
@@ -71,7 +73,7 @@ Desde la carpeta donde quieres crear el proyecto (en Windows usa `mvnw.cmd` y `^
 ../foro-arquetipo/mvnw -B org.apache.maven.plugins:maven-archetype-plugin:3.4.0:generate \
   -DarchetypeGroupId=com.foro \
   -DarchetypeArtifactId=foro-arquetipo \
-  -DarchetypeVersion=1.0.0 \
+  -DarchetypeVersion=1.1.0 \
   -DgroupId=com.foro \
   -DartifactId=ms-moderacion \
   -Dpackage=com.foro.moderacion \
